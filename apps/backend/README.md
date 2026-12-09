@@ -48,7 +48,7 @@ before the script can do its work.
 | `pnpm --filter backend export:registrations` | Writes every registration to stdout as CSV, one row per person and role. The root alias is `pnpm export:registrations`; redirect it to a file. | PostgreSQL, `.env` |
 | `pnpm --filter backend colleges:import <file.csv> [--dry-run]` | Upserts colleges from a CSV by `(source, sourceId)` and matches existing profiles. The header columns are listed at the top of `src/scripts/colleges-import.ts`. | PostgreSQL, worker for matching |
 | `pnpm --filter backend colleges:seed-api [--dry-run] [--limit=500]` | Seeds curated AICTE colleges from the public institutions API, then matches profiles. Safe to re-run. | PostgreSQL, network, worker |
-| `pnpm --filter backend leaderboard:seed [--users 20000] [--yes]` | Makes a development-only `loadtest` season the active one, with 300 colleges and 20,000 users. `--drop` removes it and reactivates the previous season. | PostgreSQL, Redis, `NODE_ENV` not `production` |
+| `pnpm --filter backend leaderboard:seed [--users 20000] [--yes]` | Makes a development-only `loadtest` season the active one, with 300 colleges and 20,000 users. `--drop` removes it and reactivates the previous season. | PostgreSQL, `NODE_ENV` not `production` |
 | `pnpm --filter backend leaderboard:verify [--rebuild]` | Compares every live Redis board with a fresh SQL computation, rank by rank. Exits 1 on a mismatch. `--rebuild` rebuilds each board first. | PostgreSQL, Redis, active season |
 | `pnpm --filter backend leaderboard:load [--base URL] [--requests 2000] [--concurrency 20]` | Load-tests the leaderboard API (overall, weekly, search, filters, colleges) and reports latency. | seeded season, API running |
 
