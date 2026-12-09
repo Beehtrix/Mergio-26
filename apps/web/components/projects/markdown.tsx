@@ -29,7 +29,11 @@ export function excerpt(markdown: string, length = 160) {
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[#>*_`~|-]+/g, " ")
+    // Remove list markers and horizontal rules, but keep hyphens inside words
+    // ("open-source" must not become "open source").
+    .replace(/^\s{0,3}(?:[-*_]\s*){3,}$/gm, " ")
+    .replace(/^\s{0,3}(?:[-*+]\s+|\d+[.)]\s+)/gm, " ")
+    .replace(/[#>*_`~|]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   return text.length > length ? `${text.slice(0, length).replace(/\s+\S*$/, "")}…` : text;
