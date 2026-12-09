@@ -84,7 +84,7 @@ The user's points ledger this season, newest first. 25 a page.
   "entries": [
     {
       "id": "evt_...",
-      "kind": "PR_MERGED",
+      "kind": "AWARD",
       "ruleKey": "pr.merged.beginner",
       "points": 10,
       "level": "BEGINNER",
@@ -137,10 +137,10 @@ Points, ranks, PR counts and badge progress for the season.
     "leaderboardPhase": "live",
     "pullRequests": { "scored": 11, "advanced": 2, "open": 1, "awaitingLabel": 0, "notEligible": 0, "invalidated": 0 },
     "badges": [
-      { "key": "first-merge", "name": "First merge", "description": "One merged PR", "earnedAt": "2026-12-01T10:00:00.000Z" }
+      { "key": "first-merge", "name": "First Merge", "description": "Your first scored pull request.", "earnedAt": "2026-12-01T10:00:00.000Z" }
     ],
-    "nextBadge": { "key": "five-merges", "name": "Five merges", "description": "Five merged PRs", "current": 3, "target": 5 },
-    "totalBadges": 12
+    "nextBadge": { "key": "prs-5", "name": "5 PRs", "description": "Five scored pull requests.", "current": 3, "target": 5 },
+    "totalBadges": 10
   }
 }
 ```
