@@ -70,7 +70,8 @@ Response, 200:
   season snapshot, and `phaseSince` is the time it was taken; `phaseSince` is `null` while live.
 - `total` is the number of rows that match the filters and is what `pages` is built from.
   `boardTotal` is the size of the whole board before filters; the two are equal when no filter is set.
-- `change` is the rank movement since the last snapshot (positive means moved up).
+- `change` is the rank movement since 00:00 IST today (positive means moved up). It is `null`
+  when the movement is unknown or the row is new.
 - A row has `user` on people boards and `college` (`name`, `slug`, `state`, `city`) on the
   colleges board.
 
