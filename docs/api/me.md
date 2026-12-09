@@ -47,7 +47,8 @@ Response, 200. When no season is active, `season` is `null` and the list is empt
       "mergedAt": "2026-12-01T10:00:00.000Z",
       "closedAt": null,
       "dispute": null,
-      "disputeWindowEndsAt": null
+      "canDispute": true,
+      "disputeUntil": "2026-12-08T10:00:00.000Z"
     }
   ],
   "page": 1,
@@ -59,7 +60,8 @@ Response, 200. When no season is active, `season` is `null` and the list is empt
 
 - `reason` is `{ "code", "title", "text" }` when points were refused or cut, else `null`.
 - `dispute` is `{ "id", "status", "createdAt" }` for the user's latest dispute on that PR, else
-  `null`. `disputeWindowEndsAt` is when the dispute window closes.
+  `null`. `canDispute` says whether a new dispute is open, and `disputeUntil` is when that window
+  closes (`null` when it never opened).
 - `labelDeadline` is when the required label must be added; `notes` are the scorer's notes.
 
 | Status | Body | When |

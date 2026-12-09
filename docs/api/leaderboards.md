@@ -68,8 +68,8 @@ Response, 200:
   `null` for the other boards.
 - `phase` is `live`, `frozen` or `final`. While it is not `live`, ranks and points come from the
   season snapshot, and `phaseSince` is the time it was taken; `phaseSince` is `null` while live.
-- `boardTotal` counts every row matching the filters; `total` is the number of rows on this board
-  after the same filters and is what `pages` is built from.
+- `total` is the number of rows that match the filters and is what `pages` is built from.
+  `boardTotal` is the size of the whole board before filters; the two are equal when no filter is set.
 - `change` is the rank movement since the last snapshot (positive means moved up).
 - A row has `user` on people boards and `college` (`name`, `slug`, `state`, `city`) on the
   colleges board.
@@ -80,7 +80,7 @@ Headers:
 | --- | --- |
 | `Content-Type` | `application/json; charset=utf-8` |
 | `Cache-Control` | Anonymous: `public, s-maxage=15, stale-while-revalidate=30`. Signed in: `private, no-store`. |
-| `X-Leaderboard-Source` | Which read served the rows (`snapshot` or `live`). |
+| `X-Leaderboard-Source` | Which read served the rows (`redis` or `postgres`). |
 
 Errors:
 
